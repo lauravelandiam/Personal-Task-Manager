@@ -12,11 +12,11 @@ import java.util.List;
 // This class manages the list of tasks and the file.
 public class TaskManager {
 
-    // final: the file name never changes
+    // the file name never changes
     private static final String FILE_NAME = "tasks.txt";
 
     // The list uses the List interface, the real object is an ArrayList.
-    // It can hold SimpleTask and DeadlineTask objects (polymorphism).
+
     private List<Task> tasks = new ArrayList<>();
 
     // Method overloading: two versions of addTask
@@ -62,7 +62,7 @@ public class TaskManager {
         }
     }
 
-    // synchronized: only one thread at a time can save the file
+    // only one thread at a time can save the file
     public synchronized void saveToFile() {
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(FILE_NAME))) {
             for (Task task : tasks) {
@@ -108,7 +108,7 @@ public class TaskManager {
         }
     }
 
-    // Private helper: looks for a task or throws our own exception
+    // looks for a task or throws our own exception
     private Task findById(int id) throws TaskNotFoundException {
         for (Task task : tasks) {
             if (task.getId() == id) {
@@ -118,7 +118,7 @@ public class TaskManager {
         throw new TaskNotFoundException(id);
     }
 
-    // The file uses ";" as a separator, so we remove it from the user's text
+
     private String clean(String text) {
         return text.replace(";", ",");
     }

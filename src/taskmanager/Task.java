@@ -1,13 +1,12 @@
 package taskmanager;
 
-// Abstract class: we never create a plain "Task" object.
-// We only create its subclasses (SimpleTask, DeadlineTask).
+
 public abstract class Task implements Saveable {
 
-    // Static variable: shared by ALL tasks, used to give each task a unique ID
+    // Static variable
     private static int nextId = 1;
 
-    // Encapsulation: the data is private, access it with getters
+    // the data is private, access it with getters
     private int id;
     private String title;
     private boolean completed;

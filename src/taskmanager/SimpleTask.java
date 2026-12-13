@@ -1,6 +1,6 @@
 package taskmanager;
 
-// Inheritance: SimpleTask "is a" Task
+
 public class SimpleTask extends Task {
 
     public SimpleTask(String title) {

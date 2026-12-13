@@ -1,6 +1,6 @@
 package taskmanager;
 
-// Another subclass: a task that also has a due date
+
 public class DeadlineTask extends Task {
 
     private String dueDate;
@@ -29,7 +29,7 @@ public class DeadlineTask extends Task {
         return dueDate;
     }
 
-    // Polymorphism: same method name, different behaviour than SimpleTask
+
     @Override
     public String toString() {
         return super.toString() + " (due: " + dueDate + ")";
